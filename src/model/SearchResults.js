@@ -54,7 +54,7 @@ export class SearchResults {
                 } else if (item.scope == "discussions") {
                   return items[index] = Discussion.constructFromObject(item);
                 }
-                end
+                break;
             }
           });
         }
