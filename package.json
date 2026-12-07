@@ -10,6 +10,12 @@
     "MATLAB Central API"
   ],
   "main": "src/index.js",
+  "files": [
+    "src/",
+    "docs/",
+    "examples/",
+    "SECURITY.md"
+  ],
   "scripts": {
     "test": "mocha \"test/**/*.js\" --recursive --require @babel/register"
   },
