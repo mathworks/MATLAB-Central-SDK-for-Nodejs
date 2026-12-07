@@ -25,4 +25,33 @@ describe('SearchResults', function() {
         // expect(instance.hasMore).to.be(expectedValueLiteral);
       });
 
+      describe('constructFromObject', function() {
+        it('maps each topic scope to its model', function() {
+          const results = MathworksCommunity.SearchResults.constructFromObject({
+            items: [
+              { artifact_type: 'topic', scope: 'community-highlights', title: 'h' },
+              { artifact_type: 'topic', scope: 'community-contests', title: 'c' },
+              { artifact_type: 'topic', scope: 'discussions', title: 'd' },
+            ],
+          });
+          expect(results.items[0]).toBeInstanceOf(MathworksCommunity.CommunityHighlight);
+          expect(results.items[1]).toBeInstanceOf(MathworksCommunity.CommunityContest);
+          expect(results.items[2]).toBeInstanceOf(MathworksCommunity.Discussion);
+        });
+
+        it('does not throw on a topic with an unrecognized scope', function() {
+          const build = () => MathworksCommunity.SearchResults.constructFromObject({
+            items: [
+              { artifact_type: 'question', title: 'q' },
+              { artifact_type: 'topic', scope: 'some-future-scope', title: 't' },
+            ],
+            total_found: 2,
+          });
+          expect(build).not.toThrow();
+          const results = build();
+          expect(results.items[0]).toBeInstanceOf(MathworksCommunity.Question);
+          expect(results.totalFound).toEqual(2);
+        });
+      });
+
 });

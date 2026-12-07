@@ -3,7 +3,7 @@ import {expect} from 'expect';
 import { ApiError } from '../../src/model/ApiError.js';
 import { ApiErrorDetail } from '../../src/model/ApiErrorDetail.js';
 
-describe.only('SearchApi', function() {
+describe('SearchApi', function() {
   describe('search', function() { 
     it('should call search successfully', function(done) {
       let instance = new MathworksCommunity.SearchApi();
